@@ -1,3 +1,5 @@
+## Due to being low on free time, mod is on maintenance only!!! PRs accepted, releases and manifest PRs will be slow due to being low on time to do release QA.
+
 # 3D Dash On Screen for Resonite
 
 A [ResoniteModLoader](https://github.com/resonite-modding-group/ResoniteModLoader/) mod for [Resonite](https://resonite.com/) that replaces 2D overlay dash in Screen mode with the regular 3D one.<br>
