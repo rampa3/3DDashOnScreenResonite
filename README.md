@@ -16,3 +16,4 @@ Additionally, VR behaviour of camera controls UI and notifications are restored 
 - [eia485](https://github.com/eia485) - added cursor parking lot and helped fix errors
 - [art0007i](https://github.com/art0007i) - wrote a couple of transpilers
 - [NepuShiro](https://github.com/NepuShiro) - helped fixing errors
+- [989onan](https://github.com/989onan) - added ability to toggle mod without restarting Resonite
