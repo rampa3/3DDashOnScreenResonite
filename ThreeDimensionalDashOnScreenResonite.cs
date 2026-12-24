@@ -18,7 +18,7 @@ namespace ThreeDimensionalDashOnScreen
 	{
 		public override string Name => "3DDashOnScreenResonite";
 		public override string Author => "rampa3";
-		public override string Version => "3.6.2";
+		public override string Version => "3.7.0";
 		public override string Link => "https://github.com/rampa3/3DDashOnScreenResonite";
 		private static ModConfiguration Config;
 
@@ -31,9 +31,6 @@ namespace ThreeDimensionalDashOnScreen
 
 		[AutoRegisterConfigKey]
 		private static ModConfigurationKey<bool> RELEASE_CAM_UI = new ModConfigurationKey<bool>("ReleaseCamUI", "Release Camera Controls UI from its slider", () => false);
-
-		//[AutoRegisterConfigKey]
-		//private static ModConfigurationKey<Key> UI_EDIT_MODE_KEY = new ModConfigurationKey<Key>("UIEditModeKey", "UI edit mode key", () => Key.F4);
 
 		public override void OnEngineInit()
 		{
