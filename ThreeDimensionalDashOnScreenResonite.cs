@@ -18,7 +18,7 @@ namespace ThreeDimensionalDashOnScreen
 	{
 		public override string Name => "3DDashOnScreenResonite";
 		public override string Author => "rampa3";
-		public override string Version => "3.7.0";
+		public override string Version => "3.7.1";
 		public override string Link => "https://github.com/rampa3/3DDashOnScreenResonite";
 		private static ModConfiguration Config;
 
@@ -38,16 +38,19 @@ namespace ThreeDimensionalDashOnScreen
 			Config.Save(true);
 			Harmony harmony = new Harmony("net.rampa3.3DDashOnScreenResonite");
 			patchDash(harmony);
+			Debug("Patched dash!");
 			patchSlotPositioning(harmony);
-			Msg("All patches applied successfully for Dash 3d Core Fixes!");
+			Debug("Patched slot positioning!");
 			patchCameraUI(harmony);
-            Msg("Patched Camera UI!");
+            Debug("Patched camera UI!");
             disableForceItemKeepGrabbed(harmony);
-            Msg("Patched grabbed items when opening dash");
+            Debug("Patched grabbed items when opening dash!");
             fixResoniteNotifications(harmony);
-			Msg("Patched resonite notifications position");
-            
-            Msg("All patches applied successfully for 3dDashMod!");
+			Debug("Patched Resonite notifications position!");
+
+            Debug("All patches applied successfully for 3DDashOnScreen!");
+
+			Msg("3DDashOnScreen version " + Version + " active.");
 
 
 		}
@@ -127,7 +130,7 @@ namespace ThreeDimensionalDashOnScreen
 			harmony.Patch(original, transpiler: new HarmonyMethod(transpiler));
 			harmony.Patch(original, postfix: new HarmonyMethod(postfix));
 			harmony.Patch(OnUpdateCamera, postfix: new HarmonyMethod(postfixupdate));
-			Debug("Camera Controls patched!");
+			Debug("Camera controls patched!");
 		}
 
 		public static bool CheckModEnabledForCameraUIRelease_TranspilerPatch()
@@ -182,7 +185,7 @@ namespace ThreeDimensionalDashOnScreen
 			MethodInfo original = AccessTools.Method(typeof(SlotPositioning), nameof(SlotPositioning.PositionInFrontOfUser));
 			MethodInfo transpiler = AccessTools.DeclaredMethod(typeof(ThreeDimensionalDashOnScreen), nameof(positioningTranspiler));
 			harmony.Patch(original, transpiler: new HarmonyMethod(transpiler));
-			Msg("Slot positioning patched!");
+			Debug("Slot positioning patched!");
 		}
 
 		private static IEnumerable<CodeInstruction> positioningTranspiler(IEnumerable<CodeInstruction> instructions)
